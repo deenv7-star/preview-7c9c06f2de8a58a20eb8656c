@@ -43,4 +43,16 @@ window.DEMO = {
     'גרפיקה': 'מודעות ופוסטים שכבר עשיתם',
     'אחר': 'כל מה שלא נכנס למקום אחר',
   },
+  // live layer (B): what runs right now. Times are demo, Israel time.
+  live: {
+    spentToday: 61, budgetToday: 95,
+    since: { 1: '09:12', 2: '07:30', 3: '13:40' },
+    lastLead: { name: 'נועה', min: 18 },
+  },
+  // connections that exist in the live app (thecampaigner.co.il): Facebook page, ad account + payment, Instagram, business WhatsApp
+  platforms: {
+    filled: { page: 'ok', ads: 'ok', ig: 'off', wa: 'ok' },
+    empty: { page: 'ok', ads: 'warn', ig: 'off', wa: 'off' },
+  },
+  waNumber: '052-718-0000',
 };

@@ -50,7 +50,8 @@
     <button class="dir" data-d="b" type="button"><b>B · הקמפיינר מספר</b><span>במקום טבלאות: משפט אחד בעברית פשוטה על מה קרה, וכפתור אחד לעשות את הדבר הבא.</span></button>
   </div>
   <div class="ctl">
-    <div class="seg" id="s"><button data-v="home">שיחה</button><button data-v="leads">לידים</button><button data-v="campaigns">קמפיינים</button><button data-v="media">מדיה</button></div>
+    <div class="seg" id="s"><button data-v="home">שיחה</button><button data-v="leads">לידים</button><button data-v="campaigns">קמפיינים</button><button data-v="media">מדיה</button><button data-v="live" class="bo">B · מה עובד עכשיו</button><button data-v="platforms" class="bo">B · הפלטפורמות שלי</button></div>
+    <div class="seg" id="lv" title="מצב השכבה החיה (כיוון B)"><button data-v="">חי: לפי המצב</button><button data-v="none">לא רץ</button><button data-v="running">באוויר</button><button data-v="review">בבדיקה</button><button data-v="alert">צריך טיפול</button></div>
     <div class="seg" id="st"><button data-v="filled">מלא</button><button data-v="empty">ריק</button></div>
     <div class="seg" id="dv"><button data-v="desktop">מחשב 1440</button><button data-v="mobile">נייד 390</button></div>
     <a id="open" href="#" target="_blank" rel="noopener">לפתוח במסך מלא</a>
@@ -83,6 +84,8 @@
       <li>לידים: החדשות ככרטיסים שחורים גדולים עם "לכתוב בוואטסאפ", והקודמות כשורות.</li>
       <li>קמפיינים: כרטיסי פוסטר עם המודעה, סטטוס ומתג על התמונה.</li>
       <li>מדיה: לוח תמונות, ובמצב ריק המסקוט מחזיק מסגרת שאפשר לגרור לתוכה.</li>
+      <li><b>חדש · מה עובד עכשיו:</b> גלולה קטנה בכותרת (באוויר / בבדיקה / צריך אותך / לא באוויר) שנפתחת לחלון עם משפט אחד, ההוצאה של היום, מה רץ, והליד האחרון.</li>
+      <li><b>חדש · הפלטפורמות שלי:</b> 4 סמלים קטנים בכותרת. בלחיצה: עמוד פייסבוק, חשבון מודעות ותשלום, אינסטגרם ווואטסאפ, כל אחד עם סטטוס, למה זה חשוב ופעולה אחת. בבית הקמפיינר ממליץ על החיבור הבא.</li>
     </ul></div>
   </section>
 
@@ -94,23 +97,25 @@
   </div></section>
 </div>
 <script>
-  const st = { d: 'a', s: 'home', st: 'filled', dv: 'desktop' };
+  const st = { d: 'a', s: 'home', st: 'filled', dv: 'desktop', lv: '' };
   const p = new URLSearchParams(location.search); for (const k in st) if (p.get(k)) st[k] = p.get(k);
   const ifr = document.getElementById('ifr'), frame = document.getElementById('frame'), stage = document.getElementById('stage');
   function render() {
     document.querySelectorAll('.dir').forEach(b => b.classList.toggle('on', b.dataset.d === st.d));
-    for (const id of ['s', 'st', 'dv']) document.querySelectorAll('#' + id + ' button').forEach(b => b.classList.toggle('on', b.dataset.v === st[id]));
-    const url = `${st.d}/index.html?s=${st.s}&st=${st.st}`;
+    for (const id of ['s', 'st', 'dv', 'lv']) document.querySelectorAll('#' + id + ' button').forEach(b => b.classList.toggle('on', b.dataset.v === st[id]));
+    document.getElementById('lv').style.display = st.d === 'b' ? '' : 'none';
+    const ov = st.s === 'live' || st.s === 'platforms';
+    const url = `${st.d}/index.html?s=${ov ? 'home' : st.s}&st=${st.st}${ov ? '&o=' + st.s : ''}${st.d === 'b' && st.lv ? '&lv=' + st.lv : ''}`;
     if (ifr.dataset.u !== url) { ifr.src = url; ifr.dataset.u = url; }
     document.getElementById('open').href = url;
     const mob = st.dv === 'mobile', W = mob ? 390 : 1440, H = mob ? 844 : 900;
     const avail = stage.clientWidth - 44, k = mob ? 1 : Math.min(1, avail / W);
     ifr.style.width = W + 'px'; ifr.style.height = H + 'px'; ifr.style.transform = `scale(${k})`; ifr.style.transformOrigin = '100% 0';
     frame.style.width = W * k + 'px'; frame.style.height = H * k + 'px'; frame.classList.toggle('mob', mob);
-    history.replaceState(null, '', `?d=${st.d}&s=${st.s}&st=${st.st}&dv=${st.dv}`);
+    history.replaceState(null, '', `?d=${st.d}&s=${st.s}&st=${st.st}&dv=${st.dv}${st.lv ? '&lv=' + st.lv : ''}`);
   }
-  document.querySelectorAll('.dir').forEach(b => b.onclick = () => { st.d = b.dataset.d; render(); });
-  for (const id of ['s', 'st', 'dv']) document.querySelectorAll('#' + id + ' button').forEach(b => b.onclick = () => { st[id] = b.dataset.v; render(); });
+  document.querySelectorAll('.dir').forEach(b => b.onclick = () => { st.d = b.dataset.d; if (st.d === 'a' && (st.s === 'live' || st.s === 'platforms')) st.s = 'home'; render(); });
+  for (const id of ['s', 'st', 'dv', 'lv']) document.querySelectorAll('#' + id + ' button').forEach(b => b.onclick = () => { st[id] = b.dataset.v; if (b.classList.contains('bo')) st.d = 'b'; render(); });
   addEventListener('resize', render); render();
 </script>
 </body>
