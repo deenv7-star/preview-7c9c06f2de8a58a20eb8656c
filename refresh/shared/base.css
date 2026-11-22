@@ -1,0 +1,28 @@
+@font-face { font-family: 'Karantina'; src: url('../assets/Karantina-Bold.ttf') format('truetype'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Karantina'; src: url('../assets/Karantina-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Rubik'; src: url('../assets/Rubik.ttf') format('truetype'); font-weight: 300 900; font-display: swap; }
+:root {
+  --paper: #f3f2ee; --card: #fbfaf7; --ink: #0b0b0b; --ink2: #1b1b19; --hair: #e1dfd8; --hair2: #d3d0c6; --mute: #63615a; --lime: #d4ff00; --lime-d: #b7dc00;
+  --amber: #8a5a00; --amber-bg: #fff1cf; --red: #a3241b;
+  --display: 'Karantina', 'Rubik', sans-serif; --body: 'Rubik', system-ui, sans-serif;
+  --out: cubic-bezier(.23, 1, .32, 1);
+  --spring: linear(0, .009, .035 2.1%, .141 4.4%, .723 12.9%, .938 16.7%, 1.017 19.4%, 1.067, 1.099 24.3%, 1.108 26%, 1.097, 1.064 32.5%, 1.003 38.6%, .985 41.9%, .981 45.3%, .997 55.8%, 1.002 61.8%, 1);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.45; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; border: 0; background: none; padding: 0; }
+.i { width: 20px; height: 20px; flex: none; display: block; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.num { font-variant-numeric: tabular-nums; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: 10px; }
+/* entrance */
+.rise { animation: rise .7s var(--spring) both; animation-delay: calc(var(--i, 0) * 55ms + 60ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(14px) scale(.985); } }
+.pulse { position: relative; width: 9px; height: 9px; border-radius: 50%; background: var(--lime); flex: none; box-shadow: 0 0 0 1.5px var(--ink); }
+.pulse::after { content: ''; position: absolute; inset: -1.5px; border-radius: 50%; border: 2px solid var(--lime); animation: ping 1.8s var(--out) infinite; }
+@keyframes ping { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(2.6); opacity: 0; } }
+.shot .rise, .shot .pulse::after, .shot * { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .rise, .pulse::after { animation: none; } }
+.demo-tag { font-size: 11px; font-weight: 600; color: var(--mute); border: 1px dashed var(--hair2); border-radius: 6px; padding: 2px 7px; white-space: nowrap; }
