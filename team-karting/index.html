@@ -127,7 +127,7 @@ const LIVE=!!(CFG.endpoint||CFG.phone);
 // ===== פיקסל מטא: PageView בכניסה, Lead אחרי שליחה, Contact בלחיצה על וואטסאפ =====
 if(/^\d{10,20}$/.test(CFG.pixel)){
  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
- fbq('init',CFG.pixel);fbq('track','PageView');
+ fbq.disablePushState=true;fbq('init',CFG.pixel);fbq('track','PageView');
 }
 // בהדגמה לא נספרים לידים. לבדיקה: מוסיפים ?pixeltest לכתובת
 const track=(n,d)=>{if(window.fbq&&(LIVE||location.search.includes('pixeltest')))fbq('track',n,d||{},{eventID:n+'-'+crypto.randomUUID()})};
