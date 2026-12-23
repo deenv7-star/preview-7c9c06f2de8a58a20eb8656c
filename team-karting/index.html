@@ -119,7 +119,7 @@ main{min-height:max(620px,90vh);width:50%;padding:32px max(5vw,calc((100vw - 140
 // ===== מה שמחליפים לפני שעולים לאוויר =====
 const CFG={
  phone:'972502866644', // וואטסאפ של המסלול
- endpoint:'', // שליחה אוטומטית (Make, Zapier, CRM). אם ריק, הפרטים נפתחים כהודעת וואטסאפ מוכנה
+ endpoint:'https://script.google.com/macros/s/AKfycbxRTyr9zNSxG5Dfv045w44nJOTyzY6EM-JOXHXwxTY6lctvYNsFns5osE10AlbY_uWqAA/exec', // כל ליד נשמר בטבלה ונשלח במייל
  pixel:'1094894604238265' // מזהה הפיקסל
 };
 // שני השדות הראשונים ריקים = הדגמה: שום דבר לא נשלח
@@ -174,7 +174,7 @@ q.addEventListener('keydown',e=>{if(e.target.id=='n'&&e.key=='Enter')go(3)});
 q.addEventListener('input',e=>{const k=e.target.id;if(k=='n'){const v=e.target.value=e.target.value.replace(/\D/g,'');if(v)setN(+v)}else if(k=='name'||k=='tel'){s[k]=e.target.value;if(e.target.getAttribute('aria-invalid'))check(k)}});
 q.addEventListener('submit',async e=>{e.preventDefault();const a=check('name'),b=check('tel');if(!a||!b){$(a?'tel':'name').focus();return}
  const B=$('send');B.disabled=true;B.textContent='שולחים...';$('es').textContent='';
- try{if(CFG.endpoint){const x=await fetch(CFG.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:s.name.trim(),phone:phone(s.tel),type:T[s.type][0],drivers:s.n})});if(!x.ok)throw 0}
+ try{if(CFG.endpoint){const x=await fetch(CFG.endpoint,{method:'POST',body:JSON.stringify({name:s.name.trim(),phone:phone(s.tel),type:T[s.type][0],drivers:s.n})});if(!x.ok||(await x.json()).ok!==true)throw 0}
   else if(CFG.phone)window.open(waLink(),'_blank','noopener');
   s.sent=true;go(4);track('Lead',{content_name:T[s.type][0],num_items:s.n})}catch{B.disabled=false;B.textContent='שליחה';$('es').textContent='השליחה לא הצליחה. נסו שוב.'}});
 show();
