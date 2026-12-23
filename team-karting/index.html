@@ -151,7 +151,7 @@ const V=[null,
 ()=>`<h2 tabindex="-1">מה חוגגים?</h2><div class="list">${Object.entries(T).map(([k,v])=>`<button type="button" class="o" data-v="${k}" aria-pressed="${k==s.type}">${v[0]}<span>${v[1]}</span></button>`).join('')}</div>`,
 ()=>`<h2 tabindex="-1">כמה נוהגים?</h2><div class="num"><button class="o" type="button" data-n="1" aria-label="עוד אחד">+</button><input id="n" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" aria-label="מספר נהגים" value="${s.n}"><button class="o" type="button" data-n="-1" aria-label="אחד פחות">−</button></div><p>אפשר להקליד מספר. מגיל 8, ומגובה 1.40 מ׳.</p><button class="go" type="button" data-next>ממשיכים</button>`,
 ()=>`<h2 tabindex="-1">לאן חוזרים אליכם?</h2><p class="big">${T[s.type][0]}, ${cnt()}. נחזור אליכם לתאם שעה.</p>
- <form id="f" novalidate><div class="fl"><label for="name">שם מלא</label><input id="name" autocomplete="name" maxlength="60" required aria-describedby="en"><small id="en" role="alert"></small></div>
+ <form id="f" novalidate><div class="fl"><label for="name">שם פרטי</label><input id="name" autocomplete="given-name" maxlength="60" required aria-describedby="en"><small id="en" role="alert"></small></div>
  <div class="fl"><label for="tel">טלפון</label><input id="tel" type="tel" inputmode="tel" dir="ltr" autocomplete="tel" maxlength="17" required aria-describedby="et"><small id="et" role="alert"></small></div>
  <button class="go" id="send" type="submit">שליחה</button><small id="es" role="alert"></small></form>`,
 ()=>{const wa=CFG.phone&&!CFG.endpoint;return `<img class="tl" src="img/logo.png" alt="Team Karting Jerusalem"><h2 tabindex="-1" id="ty"></h2><p class="big">${wa?'הפרטים מוכנים בוואטסאפ. נשאר רק ללחוץ שם על שליחה.':'קיבלנו. נחזור אליכם לטלפון <bdi dir="ltr" id="tt"></bdi>.'}</p>
@@ -169,7 +169,7 @@ addEventListener('hashchange',()=>{const i=Math.max(0,S.indexOf(location.hash.sl
 document.querySelectorAll('[data-book]').forEach(b=>b.onclick=()=>go(Math.max(1,s.i)));
 new IntersectionObserver(e=>$('bar').hidden=e[0].isIntersecting,{rootMargin:'-80px 0px 0px'}).observe(app);
 $('begin').onclick=()=>go(1);$('back').onclick=()=>go(s.i-1);
-const check=k=>{const v=s[k].trim(),x=phone(v).replace('-','');const m=k=='name'?(!v?'צריך למלא שם מלא':/^\S{2,}(\s+\S{2,})+$/.test(v)?'':'צריך שם פרטי ושם משפחה'):(!v?'צריך למלא טלפון':/^0([57]\d{8}|[23489]\d{7})$/.test(x)?'':'המספר לא תקין');
+const check=k=>{const v=s[k].trim(),x=phone(v).replace('-','');const m=k=='name'?(!v?'צריך למלא שם':/\p{L}.*\p{L}/u.test(v)?'':'השם לא תקין'):(!v?'צריך למלא טלפון':/^0([57]\d{8}|[23489]\d{7})$/.test(x)?'':'המספר לא תקין');
  $(k=='name'?'en':'et').textContent=m;m?$(k).setAttribute('aria-invalid','true'):$(k).removeAttribute('aria-invalid');return !m};
 const setN=v=>{s.n=Math.max(1,Math.min(300,v))};
 const q=$('q');
