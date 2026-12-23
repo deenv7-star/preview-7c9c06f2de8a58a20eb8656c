@@ -28,6 +28,10 @@ main{display:flex;flex-direction:column;padding:24px max(4vw,20px) 20px;min-heig
 h1{font-size:clamp(50px,7.4vw,104px)}#start p{font-size:21px;max-width:24ch}
 
 
+.how{margin-top:44px;padding-top:28px;border-top:2px solid var(--k);font-size:20px}
+footer address{flex-basis:100%;font-style:normal;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}footer h3{grid-column:1/-1;font-size:24px;color:#fff;margin:0}
+footer address a{display:flex;align-items:center;gap:14px;min-height:84px;padding:14px 20px;border:2px solid #4a4a4a;border-radius:8px;color:#fff;text-decoration:none;font-size:16px}footer address a:hover{border-color:var(--y)}footer address svg{flex:none;color:var(--y)}footer address b{display:block;font-size:21px;margin-top:2px}footer address b[dir]{text-align:right}
+@media(max-width:760px){footer address{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:8px}footer address a{min-height:72px;padding:12px 16px}}
 </style></head><body><div class="app" id="app">
 <main>
 <section id="start"><img src="img/logo.png" alt="Team Karting Jerusalem"><h1>בואו לנצח את סבתא</h1><p>יורדים מ-34.5 שניות ומקבלים מקצה נוסף ב-20% הנחה.</p><button class="go" id="begin" type="button">השאירו פרטים</button></section>
@@ -112,8 +116,13 @@ main{min-height:max(620px,90vh);width:50%;padding:32px max(5vw,calc((100vw - 140
 <div class="flag"></div>
 <section class="end"><div class="inn"><h2>לפני שיוצאים מהבית</h2>
 <div class="facts"><p><b>77 ₪</b>למקצה של 10 דקות</p><p><b>גיל 8</b>ומגובה 1.40 מ׳</p><p><b><bdi dir="ltr">10:00–01:00</bdi></b>ראשון עד חמישי</p><p><b>שבת סגור</b>פותחים שעה אחרי צאת השבת</p></div>
-<div class="info"><div><h3>איפה זה</h3><p>קניון לב תלפיות, האומן 17, ירושלים. <a href="https://www.google.com/maps/search/?api=1&amp;query=%D7%94%D7%90%D7%95%D7%9E%D7%9F%2017%20%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D" target="_blank" rel="noopener">פתיחה במפות</a></p></div><div><h3>מה קורה כשמגיעים</h3><p>כמה דקות הדרכה, קסדה, חגורה, ועולים על המסלול.</p></div></div></div></section>
-<footer><div class="inn"><h2>סבתא מחכה</h2><button class="go" type="button" data-book>השאירו פרטים</button><small>טים קרטינג ירושלים. הפרטים שתשאירו משמשים רק כדי לחזור אליכם.</small></div></footer>
+<p class="how"><b>מגיעים, מקבלים הדרכה קצרה, קסדה וחגורה,</b> ועולים על המסלול.</p></div></section>
+<footer id="contact"><div class="inn"><h2>סבתא מחכה</h2><button class="go" type="button" data-book>השאירו פרטים</button>
+<address><h3>צרו איתנו קשר</h3>
+<a href="tel:+972502866644" data-contact><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span>טלפון<b dir="ltr">050-286-6644</b></span></a>
+<a href="https://wa.me/972502866644?text=%D7%94%D7%99%D7%99%20%D7%98%D7%99%D7%9D%20%D7%A7%D7%A8%D7%98%D7%99%D7%A0%D7%92%2C%20%D7%99%D7%A9%20%D7%9C%D7%99%20%D7%A9%D7%90%D7%9C%D7%94" target="_blank" rel="noopener" data-contact><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/><path d="M8.5 12h.01M12.2 12h.01M15.9 12h.01"/></svg><span>וואטסאפ<b>כתבו לנו</b></span></a>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=%D7%98%D7%99%D7%9D%20%D7%A7%D7%A8%D7%98%D7%99%D7%A0%D7%92%20%D7%94%D7%90%D7%95%D7%9E%D7%9F%2017%20%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg><span>קניון לב תלפיות<b>האומן 17, ירושלים</b></span></a></address>
+<small>טים קרטינג ירושלים. הפרטים שתשאירו משמשים רק כדי לחזור אליכם.</small></div></footer>
 <div class="bar" id="bar" hidden><button class="go" type="button" data-book>השאירו פרטים</button></div>
 <script>
 // ===== מה שמחליפים לפני שעולים לאוויר =====
@@ -133,6 +142,7 @@ if(/^\d{10,20}$/.test(CFG.pixel)){
 const track=(n,d)=>{if(window.fbq&&(LIVE||location.search.includes('pixeltest')))fbq('track',n,d||{},{eventID:n+'-'+crypto.randomUUID()})};
 {
 const $=i=>document.getElementById(i),app=$('app');
+document.querySelectorAll('[data-contact]').forEach(a=>a.addEventListener('click',()=>track('Contact')));
 const T={race:['סתם בא לנו','זוג, חברים, משפחה'],bday:['יום הולדת','מקצים וטקס פודיום'],work:['גיבוש לעבודה','מרוץ קבוצות'],class:['כיתה או תנועה','סבבים קצרים לכולם']};
 const S=['start','type','drivers','details','thanks'],EMPTY={i:0,type:null,n:2,name:'',tel:'',sent:false};
 let s={...EMPTY};
